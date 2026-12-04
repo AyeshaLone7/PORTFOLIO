@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayesha Abdul Aziz — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #111113;
+      --bg-surface: #18181c;
+      --bg-card: #1f1f25;
+      --text-white: #f4f4f6;
+      --text-gray: #9e9ea9;
+      --accent-maroon: #9e2a3b;
+      --accent-neon: #d946ef;
+      --accent-pink: #ec4899;
+      --border-line: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Top Minimal Navbar (Exact Reference Style) */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.4rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: linear-gradient(180deg, rgba(17,17,19,0.92) 0%, rgba(17,17,19,0) 100%);
+    }
+
+    header a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    header a:hover {
+      opacity: 1;
+      color: var(--accent-pink);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 2.2rem;
+    }
+
+    /* ============================================================
+       HERO SECTION — EXACT REFERENCE COMPOSITION
+    ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 0 5% 3.2rem;
+      background: radial-gradient(circle at 50% 45%, #1d1a20 0%, #111113 70%);
+    }
+.hero-mega-text {
+  position: absolute;
+  top: 11%; /* Text ko thora ooper kiya taake avatar se takraye na */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96%;
+  text-align: center;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3.6rem, 11.5vw, 10.5rem); /* Thora balanced size taake AYESHA clean rahe */
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ededf0;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.avatar-wrapper {
+  position: relative;
+  z-index: 3; /* Avatar text ke ooper clean layer mein */
+  width: min(410px, 78vw);
+  height: 64vh; /* Height thori adjust ki taake A ke neeche clean space rahe */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.14s ease-out;
+  will-change: transform;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  /* Har taraf se smooth fade taake square/dark box edge bilkul nazar na aaye */
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 52%, #000 55%, transparent 96%);
+  mask-image: radial-gradient(ellipse 62% 72% at 50% 52%, #000 55%, transparent 96%);
+  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.85));
+  transition: transform 0.12s ease-out;
+}
+    /* Bottom Left Micro-Copy (Exact Reference Position) */
+    .hero-bottom-left {
+      position: absolute;
+      bottom: 2.6rem;
+      left: 5%;
+      max-width: 270px;
+      z-index: 4;
+      text-align: left;
+    }
+
+    .hero-bottom-left p {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4d4dc;
+    }
+
+    /* Bottom Right Neon Pill CTA (Exact Reference Position) */
+    .hero-bottom-right {
+      position: absolute;
+      bottom: 2.6rem;
+      right: 5%;
+      z-index: 4;
+    }
+
+    .neon-pill-btn {
+      display: inline-block;
+      padding: 0.75rem 1.7rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 0 25px rgba(236, 72, 153, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .neon-pill-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 38px rgba(236, 72, 153, 0.85);
+    }
+
+    /* ============================================================
+       FLOATING 3D ACCENT ORBS (Like Screenshot 4 & 5)
+    ============================================================ */
+    .float-orb {
+      position: absolute;
+      border-radius: 28% 72% 65% 35% / 35% 42% 58% 65%;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(59, 130, 246, 0.35), rgba(236, 72, 153, 0.55));
+      filter: blur(1px);
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.35), 0 15px 35px rgba(147, 51, 234, 0.35);
+      animation: floatSpin 9s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-left {
+      width: 68px;
+      height: 68px;
+      left: 6%;
+      top: 18%;
+    }
+
+    .orb-right {
+      width: 62px;
+      height: 62px;
+      right: 7%;
+      bottom: 18%;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatSpin {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-22px) rotate(28deg); }
+    }
+
+    /* ============================================================
+       SHARED SECTION STYLING (Centered Bold Display Headers)
+    ============================================================ */
+    section.content-section {
+      position: relative;
+      padding: 6.5rem 6%;
+      border-top: 1px solid var(--border-line);
+    }
+
+    .display-heading {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 1.8rem;
+      color: #f4f4f6;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    /* 1. ABOUT ME (Matches Reference Screenshot 4 & 5 Centered Block) */
+    .about-text-block {
+      max-width: 660px;
+      margin: 0 auto 2.2rem;
+      text-align: center;
+      color: #c7c7d1;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .about-text-block p + p {
+      margin-top: 0.9rem;
+    }
+
+    .center-cta {
+      text-align: center;
+    }
+
+    /* 2. SKILLS */
+    .skills-wrap {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .skill-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-white);
+      transition: all 0.25s ease;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent-pink);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+    }
+
+    /* 3. CERTIFICATES */
+    .cert-grid {
+      max-width: 1120px;
+      margin: 2.5rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .cert-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-pink);
+    }
+
+    .cert-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .cert-info {
+      padding: 1.25rem;
+    }
+
+    .cert-info small {
+      color: var(--accent-pink);
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cert-info h3 {
+      font-size: 1.05rem;
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    .cert-info a {
+      color: #d4d4dc;
+      font-size: 0.82rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-pink);
+    }
+
+    /* 4. CURRENTLY EDUCATION */
+    .edu-grid {
+      max-width: 880px;
+      margin: 2.2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .edu-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #fff;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .edu-box h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-box .uni {
+      color: var(--accent-pink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-box p {
+      color: var(--text-gray);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    /* 5. MY WEB DEVELOPMENT PROJECTS (Horizontal Gallery Strip + Cards) */
+    .projects-strip {
+      max-width: 1160px;
+      margin: 2.5rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .proj-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 45px rgba(147, 51, 234, 0.22);
+      border-color: rgba(236, 72, 153, 0.5);
+    }
+
+    .proj-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .proj-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-body h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .proj-body p {
+      color: var(--text-gray);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .proj-tags span {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 0.25rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: #e4e4e7;
+    }
+
+    /* 6. CONTACT + LINKEDIN QR */
+    .contact-grid {
+      max-width: 900px;
+      margin: 2.2rem auto 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 24px;
+      padding: 2.4rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .c-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-white);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .c-row:hover {
+      border-color: var(--accent-pink);
+    }
+
+    .c-row span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-pink);
+      font-weight: 700;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      color: #111;
+      padding: 1rem;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .qr-card img {
+      width: 100%;
+      max-width: 200px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 0.5rem;
+    }
+
+    .qr-card small {
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-gray);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-line);
+    }
+
+    @media (max-width: 768px) {
+      .hero-mega-text {
+        top: 14%;
+        white-space: normal;
+        font-size: 3.6rem;
+      }
+      .hero-bottom-left {
+        display: none;
+      }
+      .hero-bottom-right {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 1.8rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Top Navigation (Exact Reference Layout) -->
+  <header>
+    <a href="#home">HOME</a>
+    <div class="nav-group">
+      <a href="#about">ABOUT ME</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#certificates">CERTIFICATES</a>
+      <a href="#education">EDUCATION</a>
+      <a href="#projects">PROJECTS</a>
+    </div>
+    <a href="#contact">CONTACT</a>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <h1 class="hero-mega-text">HI, I'M AYESHA</h1>
+
+    <!-- Seamless Avatar (Blends Directly Into Dark Canvas) -->
+    <div class="avatar-wrapper" id="avatarWrapper">
+      <img src="avatar.jpg" alt="Ayesha Abdul Aziz" id="avatarImg" />
+    </div>
+
+    <!-- Bottom Left Micro-Copy -->
+    <div class="hero-bottom-left">
+      <p>
+        FULL-STACK WEB DEVELOPER, AI TOOL SPECIALIST &amp; CS STUDENT CRAFTING INTERACTIVE DIGITAL EXPERIENCES.
+      </p>
+    </div>
+
+    <!-- Bottom Right Neon Pill Button -->
+    <div class="hero-bottom-right">
+      <a href="#contact" class="neon-pill-btn">CONTACT ME</a>
+    </div>
+  </section>
+
+  <!-- 1. ABOUT ME -->
+  <section class="content-section" id="about">
+    <div class="float-orb orb-left"></div>
+    <div class="float-orb orb-right"></div>
+
+    <h2 class="display-heading">ABOUT ME</h2>
+    <div class="about-text-block">
+      <p>
+        I am a BS Computer Science student currently in my 3rd semester, with a background in Full Stack Web Development.
+      </p>
+      <p>
+        I enjoy building modern, responsive web applications, exploring AI tools, and continuously expanding my technical knowledge.
+      </p>
+      <p>
+        My areas of interest include Artificial Intelligence, Hardware Engineering, and Embedded Systems, with a goal of growing into a skilled technology professional.
+      </p>
+    </div>
+    <div class="center-cta">
+      <a href="#projects" class="neon-pill-btn">VIEW MY WORK</a>
+    </div>
+  </section>
+
+  <!-- 2. SKILLS -->
+  <section class="content-section" id="skills">
+    <h2 class="display-heading">SKILLS</h2>
+    <div class="skills-wrap" id="skillsList"></div>
+  </section>
+
+  <!-- 3. CERTIFICATES -->
+  <section class="content-section" id="certificates">
+    <h2 class="display-heading">CERTIFICATES</h2>
+    <div class="cert-grid" id="certList"></div>
+  </section>
+
+  <!-- 4. CURRENTLY EDUCATION -->
+  <section class="content-section" id="education">
+    <h2 class="display-heading">CURRENTLY EDUCATION</h2>
+    <div class="edu-grid">
+      <div class="edu-box">
+        <span class="edu-tag">3rd Semester • Ongoing</span>
+        <h3>BS Computer Science (BSCS)</h3>
+        <div class="uni">University of Azad Jammu &amp; Kashmir (UAJK)</div>
+        <p>
+          Studying core computer science subjects including C++ Object-Oriented Programming, Data Structures &amp; Algorithms, Database Systems, and Software Engineering.
+        </p>
+      </div>
+      <div class="edu-box">
+        <span class="edu-tag">Extra Learning • In Progress</span>
+        <h3>Animated Web Development</h3>
+        <div class="uni">Interactive Motion &amp; Modern Frontend</div>
+        <p>
+          Currently learning animated web development to bring smooth micro-interactions, cursor-reactive elements, and dynamic visual storytelling into web applications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MY WEB DEVELOPMENT PROJECTS -->
+  <section class="content-section" id="projects">
+    <h2 class="display-heading">MY WEB DEVELOPMENT PROJECTS</h2>
+    <div class="projects-strip" id="projectList"></div>
+  </section>
+
+  <!-- 6. CONTACT -->
+  <section class="content-section" id="contact">
+    <h2 class="display-heading">CONTACT ME</h2>
+    <div class="contact-grid">
+      <div class="contact-links">
+        <a href="tel:03433111100" class="c-row">
+          <span>Phone / WhatsApp</span>
+          <strong>0343-.......</strong>
+        </a>
+        <a href="mailto:ayeshalone139@gmail.com" class="c-row">
+          <span>Gmail</span>
+          <strong>ayeshalone139@gmail.com</strong>
+        </a>
+        <a href="https://www.linkedin.com/in/ayesha-abdul-aziz-88a8a93b3?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="c-row">
+          <span>LinkedIn</span>
+          <strong>Ayesha Abdul Aziz ↗</strong>
+        </a>
+        <a href="https://github.com/AyeshaLone7" target="_blank" rel="noopener" class="c-row">
+          <span>GitHub</span>
+          <strong>AyeshaLone7 ↗</strong>
+        </a>
+      </div>
+      <div class="qr-card">
+        <img src="linkedin-qr.jpeg" alt="LinkedIn QR Code" />
+        <small>Scan LinkedIn QR</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Ayesha Abdul Aziz • Designed &amp; Developed with Passion.
+  </footer>
+
+  <script>
+    const DATA = {
+      skills: [
+        "C++ OOP", "Problem Solver", "HTML", "CSS", "JavaScript",
+        "React.js", "PHP", "Laravel", "MySQL", "AI Tool Specialist",
+        "Python", "Git & GitHub", "Responsive UI Design"
+      ],
+      certificates: [
+        {
+          title: "Network Architecture Fundamentals",
+          issuer: "Cisco • Coursera",
+          image: "NAF.jpg",
+          link: "https://coursera.org/verify/P9EXXZFB0G8R"
+        },
+        {
+          title: "AI for Brainstorming and Planning",
+          issuer: "Google • Coursera",
+          image: "Ai-for-brainstorming.jpg",
+          link: "https://coursera.org/verify/CM9TTM4BUU3X"
+        },
+        {
+          title: "AI for Research and Insights",
+          issuer: "Google • Coursera",
+          image: "Ai-for-research.jpg",
+          link: "https://coursera.org/verify/S4BEXSTE2ZOB"
+        },
+        {
+          title: "AI for Data Analysis",
+          issuer: "Google • Coursera",
+          image: "Aifordataanalysis.jpg",
+          link: "https://coursera.org/verify/AUVLIXZK2LHX"
+        },
+        {
+          title: "Python Programming Internship",
+          issuer: "CodeAlpha",
+          image: "code-alpha-python.jpg",
+          link: ""
+        },
+        {
+          title: "PromptX Challenge – Mock Virtual Hackathon",
+          issuer: "UAJK Artificial Intelligence Society",
+          image: "Ai-hackathon.jpg",
+          link: ""
+        }
+      ],
+      projects: [
+        {
+          title: "SkillSphere",
+          desc: "An online course learning platform where students can discover new skills, explore structured courses, and learn at their own pace.",
+          image: "skillsphere.png",
+          tags: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "MySQL"]
+        },
+        {
+          title: "Kashmir Airline",
+          desc: "A flight booking and airline management web application where users can search routes, check schedules, and book flights effortlessly.",
+          image: "kashmir-airline.png",
+          tags: ["Laravel", "PHP", "MySQL", "JavaScript", "Full-Stack"]
+        },
+        {
+          title: "DiscoverPK – Tourism Place Directory",
+          desc: "A tourism place directory web app helping travelers search and explore scenic locations across Pakistan by category—lakes, mountains, valleys, and historical sites.",
+          image: "discoverpk.jpeg",
+          tags: ["PHP", "Laravel", "MySQL", "Responsive Design"]
+        }
+      ]
+    };
+
+    // Populate Skills
+    const skillsEl = document.getElementById("skillsList");
+    DATA.skills.forEach(s => {
+      skillsEl.innerHTML += `<div class="skill-chip">${s}</div>`;
+    });
+
+    // Populate Certificates
+    const certEl = document.getElementById("certList");
+    DATA.certificates.forEach(c => {
+      const verify = c.link ? `<a href="${c.link}" target="_blank" rel="noopener">Verify Certificate ↗</a>` : "";
+      certEl.innerHTML += `
+        <div class="cert-card">
+          <img src="${c.image}" alt="${c.title}" loading="lazy" />
+          <div class="cert-info">
+            <small>${c.issuer}</small>
+            <h3>${c.title}</h3>
+            ${verify}
+          </div>
+        </div>
+      `;
+    });
+
+    // Populate Projects
+    const projEl = document.getElementById("projectList");
+    DATA.projects.forEach(p => {
+      const tags = p.tags.map(t => `<span>${t}</span>`).join("");
+      projEl.innerHTML += `
+        <div class="proj-card">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          <div class="proj-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="proj-tags">${tags}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Cursor-Reactive Avatar Movement & Head Gaze Tilt
+    const wrapper = document.getElementById("avatarWrapper");
+    const img = document.getElementById("avatarImg");
+
+    window.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      wrapper.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 7}deg)`;
+      img.style.transform = `translate(${x * 14}px, ${y * 8}px) scale(1.03)`;
+    });
+  </script>
+</body>
+</html>
