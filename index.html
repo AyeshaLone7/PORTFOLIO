@@ -34,7 +34,7 @@
       overflow-x: hidden;
     }
 
-    /* Top Minimal Navbar (Exact Reference Style) */
+    /* Top Minimal Navbar */
     header {
       position: fixed;
       top: 0;
@@ -69,9 +69,7 @@
       gap: 2.2rem;
     }
 
-    /* ============================================================
-       HERO SECTION — EXACT REFERENCE COMPOSITION
-    ============================================================ */
+    /* HERO SECTION */
     .hero {
       position: relative;
       height: 100vh;
@@ -85,50 +83,51 @@
       padding: 0 5% 3.2rem;
       background: radial-gradient(circle at 50% 45%, #1d1a20 0%, #111113 70%);
     }
-.hero-mega-text {
-  position: absolute;
-  top: 11%; /* Text ko thora ooper kiya taake avatar se takraye na */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 96%;
-  text-align: center;
-  font-family: 'Anton', sans-serif;
-  font-size: clamp(3.6rem, 11.5vw, 10.5rem); /* Thora balanced size taake AYESHA clean rahe */
-  line-height: 0.95;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #ededf0;
-  z-index: 1;
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-}
 
-.avatar-wrapper {
-  position: relative;
-  z-index: 3; /* Avatar text ke ooper clean layer mein */
-  width: min(410px, 78vw);
-  height: 64vh; /* Height thori adjust ki taake A ke neeche clean space rahe */
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  pointer-events: none;
-  transition: transform 0.14s ease-out;
-  will-change: transform;
-}
+    .hero-mega-text {
+      position: absolute;
+      top: 11%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      text-align: center;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3.6rem, 11.5vw, 10.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ededf0;
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+    }
 
-.avatar-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  /* Har taraf se smooth fade taake square/dark box edge bilkul nazar na aaye */
-  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 52%, #000 55%, transparent 96%);
-  mask-image: radial-gradient(ellipse 62% 72% at 50% 52%, #000 55%, transparent 96%);
-  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.85));
-  transition: transform 0.12s ease-out;
-}
-    /* Bottom Left Micro-Copy (Exact Reference Position) */
+    .avatar-wrapper {
+      position: relative;
+      z-index: 3;
+      width: min(410px, 78vw);
+      height: 64vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 52%, #000 55%, transparent 96%);
+      mask-image: radial-gradient(ellipse 62% 72% at 50% 52%, #000 55%, transparent 96%);
+      filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.85));
+      transition: transform 0.12s ease-out;
+    }
+
+    /* Bottom Left Micro-Copy */
     .hero-bottom-left {
       position: absolute;
       bottom: 2.6rem;
@@ -147,7 +146,7 @@
       color: #d4d4dc;
     }
 
-    /* Bottom Right Neon Pill CTA (Exact Reference Position) */
+    /* Bottom Right Neon Pill CTA */
     .hero-bottom-right {
       position: absolute;
       bottom: 2.6rem;
@@ -175,9 +174,7 @@
       box-shadow: 0 0 38px rgba(236, 72, 153, 0.85);
     }
 
-    /* ============================================================
-       FLOATING 3D ACCENT ORBS (Like Screenshot 4 & 5)
-    ============================================================ */
+    /* FLOATING 3D ACCENT ORBS */
     .float-orb {
       position: absolute;
       border-radius: 28% 72% 65% 35% / 35% 42% 58% 65%;
@@ -209,9 +206,7 @@
       100% { transform: translateY(-22px) rotate(28deg); }
     }
 
-    /* ============================================================
-       SHARED SECTION STYLING (Centered Bold Display Headers)
-    ============================================================ */
+    /* SHARED SECTION STYLING */
     section.content-section {
       position: relative;
       padding: 6.5rem 6%;
@@ -230,7 +225,7 @@
       text-shadow: 0 10px 30px rgba(0,0,0,0.6);
     }
 
-    /* 1. ABOUT ME (Matches Reference Screenshot 4 & 5 Centered Block) */
+    /* 1. ABOUT ME */
     .about-text-block {
       max-width: 660px;
       margin: 0 auto 2.2rem;
@@ -377,7 +372,7 @@
       line-height: 1.65;
     }
 
-    /* 5. MY WEB DEVELOPMENT PROJECTS (Horizontal Gallery Strip + Cards) */
+    /* 5. MY WEB DEVELOPMENT PROJECTS */
     .projects-strip {
       max-width: 1160px;
       margin: 2.5rem auto 0;
@@ -518,20 +513,74 @@
       border-top: 1px solid var(--border-line);
     }
 
+    /* SINGLE CLEAN MOBILE RESPONSIVE BLOCK */
     @media (max-width: 768px) {
-      .hero-mega-text {
-        top: 14%;
-        white-space: normal;
-        font-size: 3.6rem;
+      header {
+        padding: 0.85rem 3%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem 0.75rem;
       }
+
+      .nav-group {
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      header a {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hero {
+        height: auto;
+        min-height: 92vh;
+        padding-top: 6.2rem;
+        padding-bottom: 4.8rem;
+        justify-content: flex-start;
+        gap: 0.6rem;
+      }
+
+      .hero-mega-text {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        font-size: clamp(2.1rem, 9vw, 3.3rem);
+        line-height: 1;
+        white-space: nowrap;
+        margin-bottom: 0.4rem;
+      }
+
+      .avatar-wrapper {
+        position: relative;
+        width: min(300px, 84vw);
+        height: 38vh;
+        margin-top: 0;
+        align-items: flex-end;
+      }
+
+      .avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom center;
+        -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 50%, transparent 95%);
+        mask-image: radial-gradient(ellipse 68% 72% at 50% 52%, #000 50%, transparent 95%);
+      }
+
       .hero-bottom-left {
         display: none;
       }
+
       .hero-bottom-right {
         right: 50%;
         transform: translateX(50%);
-        bottom: 1.8rem;
+        bottom: 1.5rem;
       }
+
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -540,7 +589,7 @@
 </head>
 <body>
 
-  <!-- Minimal Top Navigation (Exact Reference Layout) -->
+  <!-- Minimal Top Navigation -->
   <header>
     <a href="#home">HOME</a>
     <div class="nav-group">
@@ -557,7 +606,7 @@
   <section class="hero" id="home">
     <h1 class="hero-mega-text">HI, I'M AYESHA</h1>
 
-    <!-- Seamless Avatar (Blends Directly Into Dark Canvas) -->
+    <!-- Seamless Avatar -->
     <div class="avatar-wrapper" id="avatarWrapper">
       <img src="avatar.jpg" alt="Ayesha Abdul Aziz" id="avatarImg" />
     </div>
@@ -645,7 +694,7 @@
       <div class="contact-links">
         <a href="tel:03433111100" class="c-row">
           <span>Phone / WhatsApp</span>
-          <strong>0343-.......</strong>
+          <strong>0343-3111100</strong>
         </a>
         <a href="mailto:ayeshalone139@gmail.com" class="c-row">
           <span>Gmail</span>
